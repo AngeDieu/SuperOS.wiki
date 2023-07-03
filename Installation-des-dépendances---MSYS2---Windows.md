@@ -1,4 +1,4 @@
-Tout d'abord, téléchargez MSYS2 depuis [leur site web](https://www.msys2.org/) et installez-le.
+Tout d'abord, téléchargez MSYS2 depuis [msys2.org](https://www.msys2.org/) et installez-le.
 
 Puis, ouvrez un terminal (par exemple UCRT64) et installez les différentes dépendance:
 
