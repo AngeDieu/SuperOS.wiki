@@ -61,7 +61,7 @@ source emsdk_env.sh
 ```
 </details>
 
-<detail>
+<details>
 <summary>linux simulator</summary>
 I didn't added any package
 
@@ -73,4 +73,4 @@ ion/src/simulator/external/sdl/src/core/unix/SDL_poll.c:28:10: fatal error: poll
 compilation terminated.
 make: *** [build/rules.mk:10: output/release/simulator/linux/ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o] Error 1
 ```
-</detail>
+</details>
