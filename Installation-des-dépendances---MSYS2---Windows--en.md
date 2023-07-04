@@ -70,7 +70,7 @@ source emsdk_env.sh
 </details>
 
 <details>
-<summary>linux simulator</summary>
+<summary>linux simulator -error</summary>
 I didn't added any package
 
 ```bash
