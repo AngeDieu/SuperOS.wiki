@@ -2,7 +2,7 @@ First, download MSYS2 from [msys2.org](https://www.msys2.org/) and run the execu
 <br>
 Then open a terminal (for exemple UCRT64) and install the different dependancies:
 ```bash
-pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-freetype mingw-w64-x86_64-pkg-config mingw-w64-x86_64-libusb make mingw-w64-x86_64-python3 mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-imagemagick mingw-w64-x86_64-librsvg mingw-w64-x86_64-inkscape mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python-lz4 zip
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-freetype mingw-w64-x86_64-pkg-config mingw-w64-x86_64-libusb make mingw-w64-x86_64-python3 mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-imagemagick mingw-w64-x86_64-librsvg mingw-w64-x86_64-inkscape mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python-lz4 zip unzip mingw-w64-x86_64-wget
 pip install pypng stringcase
 echo "export PATH=/mingw64/bin:$PATH" >> .bashrc
 ```
@@ -10,8 +10,6 @@ This is enouth to compile Upsilon for the device and windows simulator.
 <br><br>
 <details>
 <summary> 3ds simulator </summary>
-<br>
---- smdhtool not installed ---
 <br>
 You need to setup the DevkitPRO environment:
 see also [devkitpro.org/wiki/devkitPro_pacman](https://devkitpro.org/wiki/devkitPro_pacman)
@@ -43,9 +41,19 @@ pacman -Syu
 
 You can now compile 3ds simulator:
 ```bash
-make PLATFORM=simulator TARGET=3ds epsilon.3dsx
+make PLATFORM=simulator TARGET=3ds
+```
+<br>
+To have a cia rom, do:
+
+```bash
+wget --no-check https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.3/makerom-v0.18.3-win_x86_64.zip
+unzip makerom-v0.18.3-win_x86_64.zip
+rm makerom-v0.18.3-win_x86_64.zip
+export PATH=".:$PATH"
 make PLATFORM=simulator TARGET=3ds epsilon.cia
 ```
+
 </details>
 
 <details>
