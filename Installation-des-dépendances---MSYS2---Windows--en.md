@@ -10,7 +10,8 @@ This is enouth to compile Upsilon for the device and windows simulator.
 
 
 #### 3ds simulator
-#smdhtool not installed
+---smdhtool not installed
+
 You need to setup the DevkitPRO environment:
 [site web](https://devkitpro.org/wiki/devkitPro_pacman)
 - first, import the keys used to validate the package:
