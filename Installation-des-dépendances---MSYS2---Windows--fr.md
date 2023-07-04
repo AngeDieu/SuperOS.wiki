@@ -8,9 +8,10 @@ pip install pypng stringcase
 echo "export PATH=/mingw64/bin:$PATH" >> .bashrc
 ```
 
-This is enouth to compile Upsilon for the device and windows and linux simulator.
+This is enouth to compile Upsilon for the device and windows simulator.
 
 
+### doesn't work
 For the web simulator, you need to setup emsdk environment:
 ```bash
 git clone https://github.com/emscripten-core/emsdk.git
