@@ -1,5 +1,5 @@
 First, download MSYS2 from [msys2.org](https://www.msys2.org/) and run the executable.
-
+<br>
 Then open a terminal (for exemple UCRT64) and install the different dependancies:
 ```bash
 pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-freetype mingw-w64-x86_64-pkg-config mingw-w64-x86_64-libusb make mingw-w64-x86_64-python3 mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-imagemagick mingw-w64-x86_64-librsvg mingw-w64-x86_64-inkscape mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python-lz4
@@ -7,13 +7,15 @@ pip install pypng stringcase
 echo "export PATH=/mingw64/bin:$PATH" >> .bashrc
 ```
 This is enouth to compile Upsilon for the device and windows simulator.
-
-
-#### 3ds simulator
+<br><br>
+<details>
+<summary> 3ds simulator </summary>
+<br>
 --- smdhtool not installed ---
-
+<br>
 You need to setup the DevkitPRO environment:
-[site web](https://devkitpro.org/wiki/devkitPro_pacman)
+see also [devkitpro.org/wiki/devkitPro_pacman](https://devkitpro.org/wiki/devkitPro_pacman)
+
 - first, import the keys used to validate the package:
 ```bash
 pacman-key --recv BC26F752D25B92CE272E0F44F7FD5492264BB9D0 --keyserver keyserver.ubuntu.com
@@ -25,6 +27,7 @@ wget https://pkg.devkitpro.org/devkitpro-keyring.pkg.tar.xz
 pacman -U devkitpro-keyring.pkg.tar.xz
 ```
 If the wget command fails because the key is not signed, add `--no-check` to it.
+
 - add the devkitpro repositories: edit /etc/pacman.conf `nano /etc/pacman.conf` and add at the end of the file:
 ```bash
 [dkp-libs]
@@ -32,6 +35,7 @@ Server = https://pkg.devkitpro.org/packages
 [dkp-windows]
 Server = https://pkg.devkitpro.org/packages/windows/$arch/
 ```
+
 - and finaly, update the database:
 ```bash
 pacman -Syu
@@ -42,8 +46,11 @@ You can now compile 3ds simulator:
 make PLATFORM=simulator TARGET=3ds epsilon.3dsx
 make PLATFORM=simulator TARGET=3ds epsilon.cia
 ```
+</details>
 
-#### web simulator
+<details>
+<summary> web simulator </summary>
+<br>
 ---doesn't work---
 
 For the web simulator, you need to setup emsdk environment:
@@ -54,3 +61,4 @@ cd emsdk
 ./emsdk activate 1.40.1
 source emsdk_env.sh
 ```
+</details>
