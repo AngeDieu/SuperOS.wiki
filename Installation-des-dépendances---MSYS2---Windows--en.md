@@ -1,0 +1,54 @@
+First, download MSYS2 from [msys2.org](https://www.msys2.org/) and run the executable.
+
+Then open a terminal (for exemple UCRT64) and install the different dependancies:
+```bash
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-freetype mingw-w64-x86_64-pkg-config mingw-w64-x86_64-libusb make mingw-w64-x86_64-python3 mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-imagemagick mingw-w64-x86_64-librsvg mingw-w64-x86_64-inkscape mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python-lz4
+pip install pypng stringcase
+echo "export PATH=/mingw64/bin:$PATH" >> .bashrc
+```
+This is enouth to compile Upsilon for the device and windows simulator.
+
+
+#### 3ds simulator
+You need to setup the DevkitPRO environment:
+[site web](https://devkitpro.org/wiki/devkitPro_pacman)
+- first, import the keys used to validate the package:
+```bash
+pacman-key --recv BC26F752D25B92CE272E0F44F7FD5492264BB9D0 --keyserver keyserver.ubuntu.com
+pacman-key --lsign BC26F752D25B92CE272E0F44F7FD5492264BB9D0
+```
+- then, download the package and install it:
+```bash
+wget https://pkg.devkitpro.org/devkitpro-keyring.pkg.tar.xz
+pacman -U devkitpro-keyring.pkg.tar.xz
+```
+If the wget command fails because the key is not signed, add `--no-check` to it.
+- add the devkitpro repositories: edit /etc/pacman.conf `nano /etc/pacman.conf` and add at the end of the file:
+```bash
+[dkp-libs]
+Server = https://pkg.devkitpro.org/packages
+[dkp-windows]
+Server = https://pkg.devkitpro.org/packages/windows/$arch/
+```
+- and finaly, update the database:
+```bash
+pacman -Syu
+```
+
+You can now compile 3ds simulator:
+```bash
+make PLATFORM=simulator TARGET=3ds epsilon.3dsx
+make PLATFORM=simulator TARGET=3ds epsilon.cia
+```
+
+#### web simulator
+---doesn't work---
+
+For the web simulator, you need to setup emsdk environment:
+```bash
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install 1.40.1
+./emsdk activate 1.40.1
+source emsdk_env.sh
+```
