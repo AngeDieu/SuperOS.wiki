@@ -62,3 +62,16 @@ cd emsdk
 source emsdk_env.sh
 ```
 </details>
+
+<detail>
+<summary>linux simulator</summary>
+I didn't added any package
+```bash
+CC      ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o
+ion/src/simulator/external/sdl/src/core/unix/SDL_poll.c:28:10: fatal error: poll.h: No such file or directory
+   28 | #include <poll.h>
+      |          ^~~~~~~~
+compilation terminated.
+make: *** [build/rules.mk:10: output/release/simulator/linux/ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o] Error 1
+```
+</detail>
