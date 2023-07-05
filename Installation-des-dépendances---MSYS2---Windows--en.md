@@ -60,6 +60,7 @@ make PLATFORM=simulator TARGET=3ds epsilon.cia
 <summary> web simulator </summary>
 <br>
 For the web simulator, you need to setup emsdk environment:
+
 ```bash
 git clone https://github.com/emscripten-core/emsdk.git
 cd emsdk
