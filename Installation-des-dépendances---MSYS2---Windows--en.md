@@ -12,29 +12,22 @@ This is enouth to compile Upsilon for the device and windows simulator.
 <summary> 3ds simulator </summary>
 <br>
 You need to setup the DevkitPRO environment:
-see also [devkitpro.org/wiki/devkitPro_pacman](https://devkitpro.org/wiki/devkitPro_pacman)
+more info at [devkitpro.org/wiki/devkitPro_pacman](https://devkitpro.org/wiki/devkitPro_pacman).
 
-- first, import the keys used to validate the package:
 ```bash
 pacman-key --recv BC26F752D25B92CE272E0F44F7FD5492264BB9D0 --keyserver keyserver.ubuntu.com
 pacman-key --lsign BC26F752D25B92CE272E0F44F7FD5492264BB9D0
-```
-- then, download the package and install it:
-```bash
 wget https://pkg.devkitpro.org/devkitpro-keyring.pkg.tar.xz
-pacman -U devkitpro-keyring.pkg.tar.xz
+pacman -U --no-check devkitpro-keyring.pkg.tar.xz
 ```
-If the wget command fails because the key is not signed, add `--no-check` to it.
-
-- add the devkitpro repositories: edit /etc/pacman.conf `nano /etc/pacman.conf` and add at the end of the file:
+Edit /etc/pacman.conf `nano /etc/pacman.conf` and add at the end of the file:
 ```bash
 [dkp-libs]
 Server = https://pkg.devkitpro.org/packages
 [dkp-windows]
 Server = https://pkg.devkitpro.org/packages/windows/$arch/
 ```
-
-- and finaly, update the database:
+Save the file and update the database from the bash interface:
 ```bash
 pacman -Syu
 ```
@@ -72,7 +65,7 @@ echo "source $HOME/emsdk/emsdk_env.sh" >> .bashrc
 
 <details>
 <summary>linux simulator -error</summary>
-I didn't added any package
+I didn't add any package
 
 ```bash
 CC      ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o
