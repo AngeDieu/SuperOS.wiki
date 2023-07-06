@@ -66,7 +66,7 @@ git clone https://github.com/emscripten-core/emsdk.git
 cd emsdk
 ./emsdk install 1.40.1
 ./emsdk activate 1.40.1
-source emsdk_env.sh
+echo "source $HOME/emsdk/emsdk_env.sh" >> .bashrc
 ```
 </details>
 
