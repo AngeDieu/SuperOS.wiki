@@ -2,7 +2,7 @@ First, download MSYS2 from [msys2.org](https://www.msys2.org/) and run the execu
 <br>
 Then open a terminal (for exemple UCRT64) and install the different dependancies:
 ```bash
-pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-freetype mingw-w64-x86_64-pkg-config mingw-w64-x86_64-libusb make mingw-w64-x86_64-python3 mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-imagemagick mingw-w64-x86_64-librsvg mingw-w64-x86_64-inkscape mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python-lz4 zip unzip mingw-w64-x86_64-wget
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-freetype mingw-w64-x86_64-pkg-config mingw-w64-x86_64-libusb make mingw-w64-x86_64-python3 mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-imagemagick mingw-w64-x86_64-librsvg mingw-w64-x86_64-inkscape mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python-lz4 zip unzip mingw-w64-x86_64-wget python3-pip
 pip install pypng stringcase
 echo "export PATH=/mingw64/bin:$PATH" >> .bashrc
 ```
