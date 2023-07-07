@@ -9,6 +9,34 @@ pip install pypng stringcase
 This is enouth to compile Upsilon for the device and windows simulator.
 <br><br>
 <details>
+<summary> web simulator </summary>
+<br>
+For the web simulator, you need to setup emsdk environment:
+
+```bash
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install 1.40.1
+./emsdk activate 1.40.1
+echo "source $HOME/emsdk/emsdk_env.sh" >> .bashrc
+```
+</details>
+
+<details>
+<summary>linux simulator -error</summary>
+I didn't add any package
+
+```bash
+CC      ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o
+ion/src/simulator/external/sdl/src/core/unix/SDL_poll.c:28:10: fatal error: poll.h: No such file or directory
+   28 | #include <poll.h>
+      |          ^~~~~~~~
+compilation terminated.
+make: *** [build/rules.mk:10: output/release/simulator/linux/ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o] Error 1
+```
+</details>
+
+<details>
 <summary> 3ds simulator </summary>
 <br>
 You need to setup the DevkitPRO environment:
@@ -46,39 +74,9 @@ rm makerom-v0.18.3-win_x86_64.zip
 export PATH=".:$PATH"
 make PLATFORM=simulator TARGET=3ds epsilon.cia
 ```
-
 </details>
 
 <details>
-<summary> web simulator </summary>
-<br>
-For the web simulator, you need to setup emsdk environment:
-
-```bash
-git clone https://github.com/emscripten-core/emsdk.git
-cd emsdk
-./emsdk install 1.40.1
-./emsdk activate 1.40.1
-echo "source $HOME/emsdk/emsdk_env.sh" >> .bashrc
-```
-</details>
-
-<details>
-<summary>linux simulator -error</summary>
-I didn't add any package
-
-```bash
-CC      ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o
-ion/src/simulator/external/sdl/src/core/unix/SDL_poll.c:28:10: fatal error: poll.h: No such file or directory
-   28 | #include <poll.h>
-      |          ^~~~~~~~
-compilation terminated.
-make: *** [build/rules.mk:10: output/release/simulator/linux/ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o] Error 1
-```
-</details>
-
-
-<details>
-<summary>TI Nspire</summary>
+<summary>TI Nspire -impossible</summary>
 Ndless SDK doesn't work on MSYS2. You need to install WSL or Cygwin: <a href="https://hackspire.org/index.php/C_and_assembly_development_introduction"> Install Ndless SDK </a> .
 </details>
