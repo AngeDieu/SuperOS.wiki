@@ -12,7 +12,7 @@ This is enouth to compile Upsilon for the device and windows simulator.
 <summary> 3ds simulator </summary>
 <br>
 You need to setup the DevkitPRO environment:
-more info at [devkitpro.org/wiki/devkitPro_pacman](https://devkitpro.org/wiki/devkitPro_pacman).
+more info at <a href="https://devkitpro.org/wiki/devkitPro_pacman"> devkitPro_pacman </a>.
 
 ```bash
 pacman-key --recv BC26F752D25B92CE272E0F44F7FD5492264BB9D0 --keyserver keyserver.ubuntu.com
@@ -75,4 +75,10 @@ ion/src/simulator/external/sdl/src/core/unix/SDL_poll.c:28:10: fatal error: poll
 compilation terminated.
 make: *** [build/rules.mk:10: output/release/simulator/linux/ion/src/simulator/external/sdl/src/core/unix/SDL_poll.o] Error 1
 ```
+</details>
+
+
+<details>
+<summary>TI Nspire</summary>
+Ndless SDK doesn't work on MSYS2. You need to install WSL or Cygwin: <a href="https://hackspire.org/index.php/C_and_assembly_development_introduction"> Install Ndless SDK </a> .
 </details>
