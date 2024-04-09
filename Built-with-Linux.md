@@ -6,4 +6,7 @@ cd superOS
 ### simulator
 - linux: make PLATFORM=simulator
 - windows: sudo apt install mingw-w64 && make PLATFORM=simulator TARGET=windows
-- 
+- 3ds: setup: wget https://apt.devkitpro.org/install-devkitpro-pacman && chmod +x ./install-devkitpro-pacman && sudo ./install-devkitpro-pacman
+dpk-pacman -S 3ds-dev
+export DEVKITPRO="/opt/devkitPro" && export DEVKITARM="/opt/devkitPro/devkitARM"
+make PLATFORM=simulator TARGET=3ds epsilon.3dsx or epsilon.cia
