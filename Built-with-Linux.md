@@ -6,8 +6,7 @@ cd superOS
 ### simulator
 - linux: make PLATFORM=simulator
 - windows: sudo apt install mingw-w64 && make PLATFORM=simulator TARGET=windows
-- web: git clone https://github.com/emscripten-core/emsdk.git
-cd emsdk && ./emsdk install 1.40.1 && ./emsdk activate 1.40.1 && source emsdk_env.sh
+- web: git clone https://github.com/emscripten-core/emsdk.git && cd emsdk && ./emsdk install 1.40.1 && ./emsdk activate 1.40.1 && source emsdk_env.sh
 - 3ds: setup: wget https://apt.devkitpro.org/install-devkitpro-pacman && chmod +x ./install-devkitpro-pacman && sudo ./install-devkitpro-pacman
 <br>dpk-pacman -S 3ds-dev
 <br>export DEVKITPRO="/opt/devkitpro" && export DEVKITARM="/opt/devkitpro/devkitARM" && export PATH="$PATH:/opt/devkitpro/tools/bin"
